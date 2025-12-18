@@ -11,7 +11,7 @@ class UserRemoteDatasource {
     // try {
     final response = await dio.get('/users');
     if (response.statusCode == 200) {
-      return (response.data as List)
+      return (response.data['users'] as List)
           .map((json) => UserModel.fromJson(json))
           .toList();
     } else {
